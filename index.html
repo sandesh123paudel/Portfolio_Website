@@ -328,7 +328,7 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
   footer .wrap{line-height:1.5}
 }
 /* draggable cube */
-.scene{width:130px;height:130px;perspective:700px;margin:6px 0 10px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
+.scene{width:130px;height:130px;perspective:700px;margin:6px auto 10px;align-self:center;flex:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
 .scene.drag{cursor:grabbing}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:15px;
@@ -337,7 +337,7 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
 [data-theme=light] .face{background:rgba(255,255,255,.88)}
 .f1{transform:translateZ(65px)}.f2{transform:rotateY(90deg) translateZ(65px)}.f3{transform:rotateY(180deg) translateZ(65px)}
 .f4{transform:rotateY(-90deg) translateZ(65px)}.f5{transform:rotateX(90deg) translateZ(65px)}.f6{transform:rotateX(-90deg) translateZ(65px)}
-.drag-hint{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;margin-top:-8px}
+.drag-hint{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;margin-top:-8px;align-self:center}
 @media(max-width:760px){.scene{width:110px;height:110px}.f1{transform:translateZ(55px)}.f2{transform:rotateY(90deg) translateZ(55px)}.f3{transform:rotateY(180deg) translateZ(55px)}.f4{transform:rotateY(-90deg) translateZ(55px)}.f5{transform:rotateX(90deg) translateZ(55px)}.f6{transform:rotateX(-90deg) translateZ(55px)}}
 </style>
 </head>
@@ -366,7 +366,7 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
       <li><a href="#skills">skills</a></li>
       <li><a href="#experience">experience</a></li>
       <li><a href="#contact">contact</a></li>
-      <li class="m-only"><a class="btn primary" href="SandeshPaudel_CV.pdf" download>↓ Download CV</a></li>
+      <li class="m-only"><a class="btn primary" href="SandeshPaudel_CV.pdf" target="_blank" rel="noopener">↓ Download CV</a></li>
     </ul>
   </div>
   <div class="progress" id="prog"></div>
@@ -384,7 +384,7 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
       <p class="lead">Web and mobile developer based in Kathmandu, Nepal, and Team Lead at AIGeeks. I work on REST APIs, MERN apps, Flutter apps and WordPress websites for businesses.</p>
       <div class="cta">
         <a href="#projects" class="btn primary">View projects →</a>
-        <a href="SandeshPaudel_CV.pdf" download class="btn">↓ Download CV</a>
+        <a href="SandeshPaudel_CV.pdf" target="_blank" rel="noopener" class="btn">↓ Download CV</a>
         <a href="#contact" class="btn">Contact</a>
       </div>
       <div class="social">
@@ -868,7 +868,7 @@ sandesh.<span class="f">contact</span>();</pre>
     projects:function(){print('1. MC Catering Services (Sydney & Canberra)\n2. Metal Wood Studios (WordPress e-commerce)\n3. Vue Nepal (WordPress, rooftop bar)\n4. Senior Shield (Flutter)\n5. MERN Auth, Medium Clone, Movie Booking\n...scrolling you to the full list.');go('projects')},
     skills:function(){print('backend : Node, Express, Mongoose, PHP, Laravel\nfrontend: React, JavaScript, HTML, CSS\nmobile  : Flutter, Dart\ncms     : WordPress\ndb      : MongoDB, MySQL, Oracle\ndevops  : Docker, CI/CD, Linux servers (basics)');go('skills')},
     contact:function(){print('<a href="mailto:sandeshpaudel0618@gmail.com">sandeshpaudel0618@gmail.com</a>  ·  <a href="https://www.linkedin.com/in/sandeshpaudel/" target="_blank" rel="noopener">linkedin</a>  ·  <a href="https://github.com/sandesh123paudel" target="_blank" rel="noopener">github</a>','',1);go('contact')},
-    cv:function(){print('Downloading CV...');var a=document.createElement('a');a.href='SandeshPaudel_CV.pdf';a.download='';a.click()},
+    cv:function(){print('Opening CV...');window.open('SandeshPaudel_CV.pdf','_blank','noopener')},
     github:function(){print('Opening GitHub...');window.open('https://github.com/sandesh123paudel','_blank','noopener')},
     goto:function(a){var m={about:'about',projects:'projects',skills:'skills',experience:'experience',contact:'contact',now:'now'};if(m[a]){print('-> '+a);go(m[a])}else print('usage: goto about|projects|skills|experience|contact','dim')},
     theme:function(a){if(a==='light'||a==='dark'){setMode(a);print('mode set to '+a);return}if(themes[a]){setMode('dark');var r=document.documentElement.style;r.setProperty('--accent',themes[a][0]);r.setProperty('--accent2',themes[a][1]);print('theme set to '+a)}else print('usage: theme light|dark|green|purple|amber|blue|rose','dim')},
