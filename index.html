@@ -1,668 +1,967 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<title>Sandesh Paudel | Full-Stack &amp; Mobile Developer</title>
+<meta name="description" content="Sandesh Paudel, web and mobile developer based in Kathmandu, Nepal. Building APIs with Node.js, Express and MongoDB, MERN apps, Flutter apps and WordPress sites.">
+<meta property="og:title" content="Sandesh Paudel | Full-Stack &amp; Mobile Developer">
+<meta property="og:description" content="Node.js · React · Flutter · WordPress. Currently building REST APIs with Express and Mongoose.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.sandeshpaudel.info.np/assets/img/sandesh-photo.jpg">
+<link href="assets/img/favicon.ico?v=2" rel="icon" sizes="any">
+<link href="assets/img/favicon.png?v=2" rel="icon" type="image/png" sizes="48x48">
+<link href="assets/img/apple-touch-icon.png?v=2" rel="apple-touch-icon">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <title>Sandesh Paudel</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQXJN2SCPV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SQXJN2SCPV');
+</script>
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.ico" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0f141c; --card:#121923; --line:#1f2937;
+  --text:#d6dde8; --mute:#8794a7; --head:#f4f7fb;
+  --accent:#4ade80; --accent2:#38bdf8; --warn:#fbbf24;
+  --nav:rgba(10,14,20,.8);
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+[data-theme=light]{
+  --bg:#f5f7fb; --bg2:#eaeff6; --card:#ffffff; --line:#d9e0ea;
+  --text:#334155; --mute:#5b6b80; --head:#0f172a;
+  --accent:#15803d; --accent2:#0369a1; --warn:#b45309;
+  --nav:rgba(245,247,251,.85);
+}
+[data-theme=light] body{background-image:radial-gradient(circle at 15% -10%,rgba(21,128,61,.09),transparent 40%),radial-gradient(circle at 90% 10%,rgba(3,105,161,.08),transparent 40%)}
+[data-theme=light] .btn.primary{color:#fff}
+[data-theme=light] .tags span{background:rgba(3,105,161,.1)}
+[data-theme=light] .card:hover{box-shadow:0 18px 40px -18px rgba(21,128,61,.3)}
+/* terminals stay dark in both themes */
+.term,.con{--text:#d6dde8;--head:#f4f7fb;--mute:#8794a7;--line:#1f2937;--bg2:#0f141c;--accent2:#38bdf8}
+[data-theme=light] .term,[data-theme=light] .con{--accent:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% -10%,rgba(74,222,128,.08),transparent 40%),radial-gradient(circle at 90% 10%,rgba(56,189,248,.07),transparent 40%)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.mono{font-family:var(--mono)}
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);transition:top .35s ease}
+nav:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.hide{top:-100px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left}
+.logo{font-family:var(--mono);font-weight:700;color:var(--head);white-space:nowrap}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-family:var(--mono)}
+nav ul a{color:var(--mute);transition:.2s}
+nav ul a:hover,nav ul a.on{color:var(--accent)}
+nav ul .m-only{display:none}
+.nav-r{display:flex;align-items:center;gap:10px;order:3}
+.theme-btn,.burger{background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:17px;line-height:1;transition:.2s;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.theme-btn:hover,.burger:hover{border-color:var(--accent);color:var(--accent)}
+.burger{display:none;flex-direction:column;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:14px;margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.08;color:var(--head);font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:clamp(16px,2.2vw,20px);margin:18px 0 22px;color:var(--text);min-height:1.6em}
+.role b{color:var(--accent2);font-weight:500}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mute);max-width:560px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font-family:var(--mono);font-size:14px;padding:12px 20px;border-radius:8px;border:1px solid var(--line);transition:.2s;display:inline-flex;gap:8px;align-items:center}
+.btn.primary{background:var(--accent);color:#04120a;border-color:var(--accent);font-weight:700}
+.btn.primary:hover{box-shadow:0 0 0 4px rgba(74,222,128,.18);transform:translateY(-1px)}
+.btn:not(.primary):hover{border-color:var(--accent);color:var(--accent)}
+.social{display:flex;gap:18px;margin-top:28px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.social a:hover{color:var(--accent)}
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+/* terminal */
+.term{background:#0b1017;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.term-bar{display:flex;gap:7px;align-items:center;padding:12px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#374151}
+.term-bar i:nth-child(1){background:#ef4444}.term-bar i:nth-child(2){background:#f59e0b}.term-bar i:nth-child(3){background:#22c55e}
+.term-bar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.term pre{font-family:var(--mono);font-size:13px;line-height:1.75;padding:18px 20px;overflow-x:auto;color:var(--text)}
+.k{color:#c084fc}.s{color:var(--accent)}.n{color:var(--warn)}.c{color:#5b6778}.f{color:var(--accent2)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
+/* headings */
+.sec-title{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sec-title h2{font-size:clamp(26px,4vw,34px);color:var(--head);font-weight:700}
+.sec-title .num{font-family:var(--mono);color:var(--accent);font-size:16px}
+.sec-title:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-sub{color:var(--mute);margin-bottom:40px;max-width:640px}
 
+/* about */
+.about{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.avatar{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.avatar img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.95)}
+.avatar:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(74,222,128,.25);border-radius:14px}
+.about p{margin-bottom:14px}
+.about p strong{color:var(--head);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:20px;font-family:var(--mono);font-size:13px}
+.facts div{color:var(--mute)}.facts b{color:var(--accent2);font-weight:500}
+@media(max-width:760px){.about{grid-template-columns:1fr}.avatar{max-width:220px}}
+
+/* now */
+.now{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.now h3{font-family:var(--mono);font-size:14px;color:var(--accent);margin-bottom:12px;font-weight:500}
+.now ul{list-style:none}
+.now li{padding:6px 0 6px 20px;position:relative;color:var(--text)}
+.now li:before{content:"▹";position:absolute;left:0;color:var(--accent)}
+.now li span{color:var(--mute)}
+@media(max-width:760px){.now{grid-template-columns:1fr}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(74,222,128,.5);box-shadow:0 18px 40px -18px rgba(74,222,128,.25)}
+.thumb{height:170px;background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb.art{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--mute);padding:20px;text-align:center}
+.art .big{display:block;font-family:var(--sans);font-size:22px;font-weight:700;letter-spacing:.02em;margin-bottom:4px}
+.badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(10,14,20,.85);border:1px solid var(--accent);color:var(--accent)}
+.body{padding:20px;display:flex;flex-direction:column;flex:1}
+.body h3{color:var(--head);font-size:18px;margin-bottom:6px}
+.body p{color:var(--mute);font-size:14.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.tags span{font-family:var(--mono);font-size:11.5px;color:var(--accent2);background:rgba(56,189,248,.08);padding:3px 9px;border-radius:6px}
+.links{display:flex;gap:16px;margin-top:16px;font-family:var(--mono);font-size:13px}
+.links a{color:var(--accent)}.links a:hover{text-decoration:underline}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font-family:var(--mono);font-size:13px;background:none;border:1px solid var(--line);color:var(--mute);padding:7px 14px;border-radius:99px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.more{margin-top:28px;font-family:var(--mono);font-size:14px}
+.more a{color:var(--accent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.skill h3{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);margin-bottom:14px}
+.skill div{display:flex;flex-wrap:wrap;gap:8px}
+.skill span{font-size:13.5px;padding:5px 11px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tl h3{font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:500;margin-bottom:20px}
+.item{position:relative;padding:0 0 26px 24px;border-left:1px solid var(--line)}
+.item:before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+.item .when{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.item h4{color:var(--head);font-size:16.5px;margin:2px 0}
+.item .where{color:var(--accent2);font-size:14px}
+.item ul{margin:8px 0 0 18px;color:var(--mute);font-size:14.5px}
+.item ul li{margin-bottom:3px}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;max-width:620px;margin:0 auto}
+.contact h2{font-size:clamp(30px,5vw,44px);color:var(--head);margin:8px 0 14px}
+.contact p{color:var(--mute);margin-bottom:28px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cursor{animation:none}html{scroll-behavior:auto}}
+
+/* ---- 3D ---- */
+#hero{perspective:1200px;position:relative;overflow:hidden}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;
+  transform:rotateX(72deg);transform-origin:bottom;opacity:.45;
+  -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);
+  animation:floor 3s linear infinite;pointer-events:none}
+@keyframes floor{to{background-position:0 60px,0 0}}
+.hero-grid{position:relative;z-index:1}
+.stage{display:flex;flex-direction:column;align-items:center;gap:46px;perspective:1000px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform;width:100%}
+.term{transform:translateZ(30px)}
+.card{transform-style:preserve-3d;will-change:transform}
+.card .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.12),transparent 60%)}
+.card{position:relative}.card:hover .glare{opacity:1}
+.card:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.floor{animation:none}}
+
+/* ---- interactive ---- */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+#splash{position:fixed;inset:0;z-index:100;background:#05080c;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .7s,transform .7s;perspective:900px;padding:24px;text-align:center}
+#splash.out{opacity:0;transform:scale(1.15);pointer-events:none}
+#splash .boot{font-family:var(--mono);font-size:13.5px;color:var(--mute);text-align:left;min-height:120px;width:min(440px,100%)}
+#splash .boot div{opacity:0;animation:fadein .3s forwards}
+#splash .boot .ok{color:var(--accent)}
+@keyframes fadein{to{opacity:1}}
+#splash h2{font-size:clamp(28px,6vw,46px);color:var(--head);font-weight:800;letter-spacing:-.02em}
+#splash h2 em{font-style:normal;color:var(--accent)}
+#enter{font-family:var(--mono);font-size:15px;padding:14px 28px;border-radius:10px;background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;animation:pulse 2s infinite}
+#enter.ready{opacity:1;pointer-events:auto}
+#enter:hover{background:var(--accent);color:#04120a}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.35)}50%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+.skip{font-family:var(--mono);font-size:12px;color:var(--mute);background:none;border:none;cursor:pointer;opacity:.7}
+body.lock{overflow:hidden}
+/* console */
+.con{background:#0b1017;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.con-out{height:300px;overflow-y:auto;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:var(--text)}
+.con-out .ln{white-space:pre-wrap;word-break:break-word}
+.con-out .cmd{color:var(--accent)}
+.con-out .dim{color:var(--mute)}
+.con-out a{color:var(--accent2);text-decoration:underline}
+.con-in{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 18px;font-family:var(--mono);font-size:14px;background:var(--bg2)}
+.con-in span{color:var(--accent)}
+.con-in input{flex:1;background:none;border:none;outline:none;color:var(--head);font:inherit;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font-family:var(--mono);font-size:12.5px;background:var(--card);border:1px solid var(--line);color:var(--accent2);padding:6px 12px;border-radius:99px;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.thumb .logo-chip.dark{width:auto;height:54px;padding:8px 12px;background:rgba(10,14,20,.88);border:1px solid var(--line);object-fit:contain;backdrop-filter:blur(6px)}
+.thumb .logo-chip{position:absolute;right:10px;bottom:10px;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5);object-fit:cover;background:#fff}
+
+/* ---- mobile / responsive ---- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px 4px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{white-space:nowrap;flex:none}
+@media(max-width:860px){
+  #hero{min-height:100svh;padding-top:96px;padding-bottom:56px}
+  .hero-grid{gap:36px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  nav .wrap{height:56px}
+  .burger{display:inline-flex}
+  nav ul{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:2px;padding:calc(72px + env(safe-area-inset-top)) 28px calc(32px + env(safe-area-inset-bottom));
+    background:var(--bg);background-image:radial-gradient(circle at 80% 10%,rgba(74,222,128,.12),transparent 50%);
+    opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility .3s;counter-reset:n}
+  nav ul.open{opacity:1;visibility:visible;transform:none}
+  nav ul li{counter-increment:n;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}
+  nav ul.open li{opacity:1;transform:none}
+  nav ul.open li:nth-child(1){transition-delay:.05s}nav ul.open li:nth-child(2){transition-delay:.09s}nav ul.open li:nth-child(3){transition-delay:.13s}
+  nav ul.open li:nth-child(4){transition-delay:.17s}nav ul.open li:nth-child(5){transition-delay:.21s}nav ul.open li:nth-child(6){transition-delay:.25s}nav ul.open li:nth-child(7){transition-delay:.29s}
+  nav ul li a:not(.btn){display:flex;align-items:baseline;gap:14px;padding:13px 0;font-size:clamp(24px,7.5vw,32px);font-family:var(--sans);font-weight:700;color:var(--head);border-bottom:1px solid var(--line)}
+  nav ul li a:not(.btn):before{content:"0" counter(n);font-family:var(--mono);font-size:13px;font-weight:400;color:var(--accent)}
+  nav ul .m-only{display:block;margin-top:22px}
+  nav ul .m-only .btn{width:100%;justify-content:center;font-size:15px;padding:14px}
+  .cta{flex-direction:column}
+  .cta .btn{width:100%;justify-content:center;min-height:48px}
+  .social{flex-wrap:wrap;gap:12px 20px}
+  h1{font-size:clamp(34px,11vw,48px)}
+  .lead{font-size:16px}
+  .role{font-size:15px}
+  .term pre{font-size:11.5px;padding:14px}
+  .sec-sub{margin-bottom:28px}
+  .now{padding:20px;gap:22px}
+  .facts{grid-template-columns:1fr}
+  .about{gap:28px}
+  .avatar{max-width:200px}
+  .thumb{height:190px}
+  .body{padding:18px}
+  .con-out{height:260px;font-size:12.5px;padding:14px}
+  .con-in input{font-size:16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:0 20px 4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{white-space:nowrap;flex:none;min-height:38px}
+  .skill{padding:18px}
+  .tl{gap:28px}
+  .contact h2{font-size:30px}
+  #splash h2{font-size:28px}
+  #enter{padding:16px 26px;font-size:14px}
+  .skip{padding:12px}
+  footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.logo{font-size:13px}.theme-btn,.burger{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}nav ul,nav ul li{transition:none}}
+/* ---- fit fixes: grid children may shrink, nothing pushes the page wide ---- */
+html{overflow-x:clip}
+.hero-grid>*,.about>*,.now>*,.tl>*,.skills>*,.grid>*,.stage>*,.hero-grid .term,.con{min-width:0;max-width:100%}
+.term pre{max-width:100%}
+.skill div span,.tags span{white-space:normal}
+h1,h2,h3,p,li{overflow-wrap:anywhere}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .stage{align-items:stretch}
+}
+@media(max-width:760px){
+  .about,.now,.tl{grid-template-columns:minmax(0,1fr)}
+  .sec-title{flex-wrap:wrap;gap:4px 12px}
+  .sec-title:after{display:none}
+  .sec-title h2{font-size:26px;flex:1 1 100%;order:2}
+  .sec-title .num{order:1}
+  .sec-title{border-bottom:1px solid var(--line);padding-bottom:12px}
+  .card{max-width:100%}
+  .body h3{font-size:17px}
+  .skill div{gap:6px}
+  .skill span{font-size:13px;padding:5px 10px}
+  .tl h3{margin-bottom:14px}
+  .item{padding-left:20px;padding-bottom:22px}
+  .item h4{font-size:16px}
+  .contact{padding:0 4px}
+  .contact p{font-size:15px}
+  footer .wrap{line-height:1.5}
+}
+/* draggable cube */
+.scene{width:130px;height:130px;perspective:700px;margin:6px auto 10px;align-self:center;flex:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
+.scene.drag{cursor:grabbing}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  color:var(--accent);background:rgba(18,25,35,.8);border:1px solid rgba(74,222,128,.55);box-shadow:inset 0 0 28px rgba(74,222,128,.12),0 0 18px rgba(74,222,128,.12)}
+.face:nth-child(even){color:var(--accent2);border-color:rgba(56,189,248,.55);box-shadow:inset 0 0 28px rgba(56,189,248,.12),0 0 18px rgba(56,189,248,.12)}
+[data-theme=light] .face{background:rgba(255,255,255,.88)}
+.f1{transform:translateZ(65px)}.f2{transform:rotateY(90deg) translateZ(65px)}.f3{transform:rotateY(180deg) translateZ(65px)}
+.f4{transform:rotateY(-90deg) translateZ(65px)}.f5{transform:rotateX(90deg) translateZ(65px)}.f6{transform:rotateX(-90deg) translateZ(65px)}
+.drag-hint{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;margin-top:-8px;align-self:center}
+@media(max-width:760px){.scene{width:110px;height:110px}.f1{transform:translateZ(55px)}.f2{transform:rotateY(90deg) translateZ(55px)}.f3{transform:rotateY(180deg) translateZ(55px)}.f4{transform:rotateY(-90deg) translateZ(55px)}.f5{transform:rotateX(90deg) translateZ(55px)}.f6{transform:rotateX(-90deg) translateZ(55px)}}
+/* chat widget */
+#chat{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.chat-btn{display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:99px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font-family:var(--mono);font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:.2s;animation:pulse 2.4s infinite;-webkit-tap-highlight-color:transparent}
+.chat-btn:hover{background:var(--accent);color:#04120a}
+.chat-btn .cb-ico{font-size:16px}
+.chat-btn.open{animation:none;padding:0 16px}
+.chat-btn.open .cb-txt{display:none}
+.chat-btn.open .cb-ico{font-size:0}
+.chat-btn.open .cb-ico:after{content:"\2715";font-size:16px}
+.chat-panel{width:min(390px,calc(100vw - 36px));opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .25s,transform .25s,visibility .25s}
+.chat-panel.open{opacity:1;visibility:visible;transform:none}
+.chat-panel .con{display:flex;flex-direction:column;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.chat-panel .con-out{height:min(340px,calc(100dvh - 330px));min-height:170px}
+.chat-panel .chips{margin:0;padding:8px 12px;border-top:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#0b1017}
+.chat-panel .chips::-webkit-scrollbar{display:none}
+.chat-panel .chips button{white-space:nowrap;flex:none;font-size:12px;padding:5px 11px}
+.chat-x{margin-left:auto;background:none;border:none;color:var(--mute);cursor:pointer;font-size:14px;padding:4px 6px}
+.chat-x:hover{color:var(--accent)}
+.chat-panel .con-in input{font-size:16px}
+@media(max-width:480px){.chat-btn{height:48px;padding:0 16px 0 14px}.chat-panel{width:calc(100vw - 36px)}}
+@media(prefers-reduced-motion:reduce){.chat-btn{animation:none}.chat-panel{transition:none}}
+</style>
 </head>
+<body class="lock">
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<body>
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="boot" id="boot" aria-hidden="true"></div>
+  <h2>Welcome to <em>Sandesh's</em> world</h2>
+  <button id="enter" type="button">[ press Enter to explore ]</button>
+  <button class="skip" id="skip" type="button">skip intro</button>
+</div>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/sandesh.gif" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Sandesh Paudel</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.facebook.com/sandeshpaudel0618" target="_blank" class="facebook"><i class="bx bxl-facebook"></i></a>
-          <a href="https://www.instagram.com/_sandesh_paudel" target="_blank" class="instagram"><i class="bx bxl-instagram"></i></a>
-          <a href="https://github.com/sandesh123paudel"  target="_blank"class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/sandeshpaudel" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://discord.com/channels/@conquestor0618"target="_blank"  class="discord"><i class="bx bxl-discord"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#cv-download" class="nav-link scrollto"><i class="bx bx-download"></i> <span>Download CV</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#hero" class="logo">sandesh<span>@</span>dev:~$</a>
+    <div class="nav-r">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☾</button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1 style="color: rgb(255, 255, 255);">Sandesh Paudel</h1>
-      <p style="color: rgb(255, 255, 255);">I'm <span style="color: rgb(255, 255, 255);" class="typed" data-typed-items="Designer, App Developer, Web Developer, Freelancer, IT Student"></span></p>
-    </div>
-  </section><!-- End Hero -->
-  
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>About</h2>
-          <p>I am an enthusiastic and dedicated IT student with a strong foundation in various aspects of information technology. My academic journey has equipped me with comprehensive skills in programming, management principles, databases, networking, and more. I have a particular passion for app development, web application development, and website development.</p>
-          
-          <p>In app development, I have hands-on experience with creating mobile applications using modern frameworks such as Flutter. My projects include developing user-friendly and functional mobile apps that meet client needs.</p>
-          
-          <p>In web application development, I have developed robust web applications that integrate seamlessly with databases and provide efficient and reliable performance. My skills in front-end and back-end technologies enable me to create comprehensive solutions tailored to specific requirements.</p>
-          
-          <p>Website development is another area where I excel. I have designed and built responsive, visually appealing, and highly functional websites. My proficiency in HTML, CSS, JavaScript, and various content management systems ensures that I can deliver websites that not only look great but also perform exceptionally well.</p>
-          
-          <p>My strong communication and self-motivation skills ensure that I am always ready to tackle new challenges and deliver exceptional results. I am passionate about leveraging my knowledge and abilities to contribute effectively to any organization I engage with.</p>
-        </div>
-        
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/testimonials/profile.jpg" class="img-fluid" style=" border-radius: 20px;" alt="">
-          </div>
-          
-          <div class="col-lg-8 pt-2 pt-lg-0 content" data-aos="fade-left">
-            <h3 style="color: rgb(0, 0, 0);">Andriod  &amp; Web Developer.</h3>
-            <p class="fst-italic"></p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>5 Oct 2003</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.sandeshpaudel.info.np</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+977 9863464699</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Samakhushi Kathmandu</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>21</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Under Graduate</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>sandeshpaudel0618@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <p>
-              <!--About continue section-->
-            </p>
-          </div>
-        </div>
-        
-      </div>
-    </section><!-- End About Section -->
-
- <!-- ======= Facts Section ======= -->
-<section id="facts" class="facts">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Facts</h2>
-      <p>Over the years, I've had the opportunity to work on numerous projects and collaborate with many satisfied clients. Here are some key statistics that highlight my experience and dedication to providing high-quality service.</p>
-    </div>
-
-    <div class="row no-gutters">
-
-      <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
-        <div class="count-box">
-          <i class="bi bi-emoji-smile"></i>
-          <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-          <p><strong>Happy Clients</strong> who have benefited from my services</p>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
-        <div class="count-box">
-          <i class="bi bi-journal-richtext"></i>
-          <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-          <p><strong>Projects</strong> successfully completed</p>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
-        <div class="count-box">
-          <i class="bi bi-headset"></i>
-          <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-          <p><strong>Hours Of Support</strong> provided to clients</p>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
-        <div class="count-box">
-          <i class="bi bi-people"></i>
-          <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
-          <p><strong>Team Members</strong> working diligently to deliver quality</p>
-        </div>
-      </div>
-
-    </div>
-
+    <ul id="menu">
+      <li><a href="#about">about</a></li>
+      <li><a href="#now">now</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
+      <li class="m-only"><a class="btn primary" href="SandeshPaudel_CV.pdf" target="_blank" rel="noopener">↓ Download CV</a></li>
+    </ul>
   </div>
-</section><!-- End Facts Section -->
+  <div class="progress" id="prog"></div>
+</nav>
 
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Skills</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">Flutter <i class="val">60%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Java <i class="val">60%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Python <i class="val">60%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">PHP <i class="val">50%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">C# <i class="val">50%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">C++ <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">&gt; hello, world. I'm</p>
+      <h1>Sandesh <em>Paudel</em></h1>
+      <p class="role">I build <b id="typed"></b><span class="cursor"></span></p>
+      <p class="lead">Full-stack developer based in Kathmandu, Nepal. I build REST APIs, MERN web apps, Flutter mobile apps and WordPress websites, with a focus on clean code and software that holds up in real use.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">View projects →</a>
+        <a href="SandeshPaudel_CV.pdf" target="_blank" rel="noopener" class="btn">↓ Download CV</a>
+        <a href="#contact" class="btn">Contact</a>
       </div>
-    </section><!-- End Skills Section -->
-    
-
-    <!-- ======= Resume Section ======= -->
-<section id="resume" class="resume">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Resume</h2>
-      <p>Welcome to my resume section. Below is a summary of my education and professional experience. I have acquired various skills and knowledge through my academic journey and hands-on work experience.</p>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-6" data-aos="fade-up">
-        <h3 class="resume-title">Summary</h3>
-        <div class="resume-item pb-0">
-          <h4>Sandesh Paudel</h4>
-          <p><em>Dedicated and detail-oriented professional with a strong background in graphic design and mobile app development. Proven ability to manage projects and deliver high-quality results on time.</em></p>
-          <ul>
-            <li>Samakhushi Ranibari, Kathmandu</li>
-            <li>+977 9863464699</li>
-            <li>sandeshpaudel0618@gmail.com</li>
-          </ul>
-        </div>
-
-        <h3 class="resume-title">Education</h3>
-        <div class="resume-item">
-          <h4>Secondary Education Certificate (SEE)</h4>
-          <h5>2018</h5>
-          <p><em>Patriot English Medium School, Bardiya</em></p>
-          <p>Graduated with excellent grades, demonstrating strong academic performance and participation in various extracurricular activities.</p>
-        </div>
-        <div class="resume-item">
-          <h4>10+2 (NEB)</h4>
-          <h5>2018-2021</h5>
-          <p><em>Ambition Academy, Mid Baneshwor, Kathmandu</em></p>
-          <p>Completed higher secondary education with a focus on science, achieving high marks and engaging in science-related projects and events.</p>
-        </div>
-        <div class="resume-item">
-          <h4>BSc (Hons) Computing</h4>
-          <h5>2021 Feb - Present</h5>
-          <p><em>The British College (Leeds Beckett University), Thapathali, Kathmandu</em></p>
-          <p>Pursuing a degree in computing with a strong focus on software development, data structures, and algorithms, while actively participating in college events and seminars.</p>
-        </div>
-      </div>
-      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="resume-title">Professional Experience</h3>
-        <div class="resume-item">
-          <h4>Mobile App Developer Intern</h4>
-          <h5>2 Aug 2023 - 19 Jan 2024</h5>
-          <p><em>OCG Software, Jhamshikhel, Lalitpur</em></p>
-          <ul>
-            <li>Worked on application development using Flutter for both Android and iOS platforms</li>
-            <li>Developed user interfaces and integrated backend services</li>
-            <li>Participated in web application development and product management tasks</li>
-            <li>Contributed to the company's product "Mero Discounts" by enhancing application features and performance</li>
-            <li>Collaborated with a cross-functional team to design, develop, and launch new features</li>
-          </ul>
-        </div>
+      <div class="social">
+        <a href="https://github.com/sandesh123paudel" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/sandeshpaudel/" target="_blank" rel="noopener">linkedin</a>
+        <a href="mailto:sandeshpaudel0618@gmail.com">email</a>
       </div>
     </div>
 
-  </div>
-</section><!-- End Resume Section -->
+    <div class="stage" aria-hidden="true">
+    <div class="scene" id="scene"><div class="cube" id="cube">
+      <div class="face f1">Node</div><div class="face f2">React</div><div class="face f3">Flutter</div>
+      <div class="face f4">Mongo</div><div class="face f5">WP</div><div class="face f6">Express</div>
+    </div></div>
+    <div class="drag-hint">↻ drag the cube</div>
+    <div class="tilt" data-tilt="10"><div class="term rv">
+      <div class="term-bar"><i></i><i></i><i></i><span>developer.js</span></div>
+<pre><span class="k">const</span> <span class="f">sandesh</span> = {
+  <span class="f">role</span>:     <span class="s">"Full-Stack &amp; Mobile Developer"</span>,
+  <span class="f">location</span>: <span class="s">"Kathmandu, Nepal"</span>,
+  <span class="f">stack</span>: [<span class="s">"Node"</span>, <span class="s">"Express"</span>, <span class="s">"MongoDB"</span>,
+          <span class="s">"React"</span>, <span class="s">"Flutter"</span>, <span class="s">"WordPress"</span>],
+  <span class="f">learning</span>: <span class="s">"API design"</span>,
+  <span class="f">openToWork</span>: <span class="n">true</span>,
+  <span class="f">freelance</span>:  <span class="n">true</span>
+};
 
-
-<section id="cv-download">
-  <div class="container">
-    <div class="section-title">
-      <h2>Download CV</h2>
-      <p>You can download my up-to-date CV by clicking the button below:</p>
-    </div>
-    <div class="text-center">
-      <a href="SandeshPaudel_CV.pdf" download class="btn btn-primary">Download CV</a>
+<span class="c">// get in touch</span>
+sandesh.<span class="f">contact</span>();</pre>
+    </div></div>
     </div>
   </div>
 </section>
 
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <p>Welcome to my portfolio, where I showcase a collection of my work that reflects my passion, creativity, and commitment to excellence.Feel free to reach out to me for any inquiries or to discuss potential collaborations. I am always open to new opportunities and excited to bring fresh ideas to life.</p>
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="num">01.</span><h2>About me</h2></div>
+    <div class="about rv">
+      <div class="avatar"><img src="assets/img/sandesh-photo.jpg" alt="Portrait of Sandesh Paudel" loading="lazy"></div>
+      <div>
+        <p>I'm a <strong>web and mobile application developer</strong> who started with HTML, CSS and Flutter, and grew into building full stacks: React on the front, Node.js and MongoDB behind it, and PHP/Laravel when the project calls for it.</p>
+        <p>I've shipped <strong>mobile apps</strong> as a Flutter intern, built <strong>MERN projects</strong> (auth, blogging, booking), and delivered <strong>WordPress websites</strong> for businesses that needed a polished online presence quickly, like an e-commerce furniture store and a rooftop cocktail bar.</p>
+        <p>I graduated with a <strong>BSc (Hons) Computing</strong> from The British College (Leeds Beckett University) in September 2025. I care about clean APIs, readable code, and working with people who like to ship.</p>
+        <div class="facts mono">
+          <div>location: <b>Kathmandu</b></div>
+          <div>country: <b>Nepal</b></div>
+          <div>degree: <b>BSc (Hons) Computing ✓</b></div>
+          <div>freelance: <b>available</b></div>
         </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-card">Card</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-
-    <!-- ======= Services Section ======= -->
-<section id="services" class="services">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Services</h2>
-      <p>I offer a range of professional services tailored to meet your needs and help you achieve your goals. With a focus on quality and innovation, I am dedicated to delivering exceptional results. Explore the services below to see how I can assist you in your next project.</p>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-        <div class="icon"><i class="bi bi-briefcase"></i></div>
-        <h4 class="title"><a href="">Website Development</a></h4>
-        <p class="description">Creating responsive and user-friendly websites tailored to your business needs, ensuring optimal performance and a seamless user experience.</p>
-      </div>
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-        <div class="icon"><i class="bi bi-card-checklist"></i></div>
-        <h4 class="title"><a href="">Web Application Development</a></h4>
-        <p class="description">Developing robust web applications using the latest technologies to streamline your business operations and improve efficiency.</p>
-      </div>
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-        <div class="icon"><i class="bi bi-bar-chart"></i></div>
-        <h4 class="title"><a href="">App Development</a></h4>
-        <p class="description">Designing and developing mobile apps that provide an engaging and intuitive user experience across various platforms.</p>
-      </div>
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
-        <div class="icon"><i class="bi bi-binoculars"></i></div>
-        <h4 class="title"><a href="">Product Design</a></h4>
-        <p class="description">Offering end-to-end product design services, from initial concept to final prototype, ensuring functionality and aesthetic appeal.</p>
-      </div>
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="400">
-        <div class="icon"><i class="bi bi-brightness-high"></i></div>
-        <h4 class="title"><a href="">Graphic Design</a></h4>
-        <p class="description">Providing creative graphic design solutions that enhance your brand identity and communicate your message effectively.</p>
-      </div>
-      <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-        <div class="icon"><i class="bi bi-calendar4-week"></i></div>
-        <h4 class="title"><a href="">Digital Marketing</a></h4>
-        <p class="description">Implementing comprehensive digital marketing strategies to boost your online presence and drive business growth.</p>
       </div>
     </div>
-
   </div>
-</section><!-- End Services Section -->
+</section>
 
-<!-- ======= Testimonials Section ======= -->
-<section id="testimonials" class="testimonials section-bg">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Testimonials</h2>
-      <p>Here are some of the kind words from my clients, reflecting the quality and impact of my work. Your satisfaction is my priority, and I strive to exceed your expectations in every project.</p>
-    </div>
-
-    <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-      <div class="swiper-wrapper">
-
-        <div class="swiper-slide">
-          <div class="testimonial-item" data-aos="fade-up">
-            <p>
-              <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-              The website development services provided were outstanding. The team understood our needs and delivered a user-friendly and visually appealing website. Their attention to detail is commendable.
-              <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-            </p>
-            <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-            <h3>Ravi Sharma</h3>
-            <h4>CEO, Tech Innovators</h4>
-          </div>
-        </div><!-- End testimonial item -->
-
-        <div class="swiper-slide">
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
-            <p>
-              <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-              The mobile app they developed for our business has significantly improved our customer engagement. The team's expertise in app development is evident in the final product.
-              <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-            </p>
-            <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-            <h3>Sarita Joshi</h3>
-            <h4>Product Manager, Retail Pro</h4>
-          </div>
-        </div><!-- End testimonial item -->
-
-        <div class="swiper-slide">
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
-            <p>
-              <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-              The graphic design services exceeded our expectations. The creative designs truly captured the essence of our brand and have been a great hit with our audience.
-              <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-            </p>
-            <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-            <h3>Susmita Thapa</h3>
-            <h4>Marketing Head, Himalayan Crafts</h4>
-          </div>
-        </div><!-- End testimonial item -->
-
-        <div class="swiper-slide">
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
-            <p>
-              <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-              We were impressed with the team's dedication and expertise in web application development. They delivered a robust and efficient solution that has greatly improved our workflow.
-              <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-            </p>
-            <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-            <h3>Ramesh Karki</h3>
-            <h4>Operations Manager, Everest Solutions</h4>
-          </div>
-        </div><!-- End testimonial item -->
-
-        <div class="swiper-slide">
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="400">
-            <p>
-              <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-              Their product design services were exceptional. The team took our vision and transformed it into a tangible product that has received positive feedback from our customers.
-              <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-            </p>
-            <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-            <h3>Mukesh Rai</h3>
-            <h4>Founder, GreenTech Innovations</h4>
-          </div>
-        </div><!-- End testimonial item -->
-
+<!-- NOW -->
+<section id="now" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="num">02.</span><h2>Currently</h2></div>
+    <div class="now rv">
+      <div>
+        <h3>// working on</h3>
+        <ul>
+          <li><strong>Team Lead at AIGeeks</strong> (remote, promoted), a Dubai-based venture studio building AI, web and mobile products for startups</li>
+          <li>Building <strong>REST APIs</strong> with Node.js, Express &amp; Mongoose</li>
+          <li>Applying the <strong>MERN stack</strong> in full-stack projects <span>(just finished learning it)</span></li>
+          <li>Freelance <strong>WordPress</strong> builds on the side</li>
+        </ul>
       </div>
-      <div class="swiper-pagination"></div>
+      <div>
+        <h3>// next up</h3>
+        <ul>
+          <li>Deeper API design: validation, auth, error handling</li>
+          <li>More production-style projects for my GitHub</li>
+          <li>Open to <strong>freelance projects</strong> and new opportunities</li>
+        </ul>
+      </div>
     </div>
-
   </div>
-</section><!-- End Testimonials Section -->
+</section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="num">03.</span><h2>Projects</h2></div>
+    <p class="sec-sub rv">Live client sites and open-source work. Everything marked <span class="mono" style="color:var(--accent)">live</span> is running on the web right now.</p>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-    
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>If you have any questions or would like to discuss a project, please don't hesitate to get in touch. I look forward to hearing from you and exploring how we can work together to achieve your goals.</p>
-        </div>
-    
-        <div class="row" data-aos="fade-in">
-    
-          <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>Samakhushi Ranibari, Kathmandu</p>
-              </div>
-    
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>sandeshpaudel0618@gmail.com</p>
-              </div>
-    
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+977 9863464699</p>
-              </div>
-    
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d989.6768786722885!2d85.31816315480327!3d27.73288352632705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19216bc294ad%3A0x21e399d1ded007ee!2zUDhNOSs0M1csIOCksOCkvuCkqOClgOCkrOCkvuCksOClgCDgpK7gpL7gpLDgpY3gpJcsIEthdGhtYW5kdSA0NDYxMQ!5e0!3m2!1sen!2snp!4v1695351686352!5m2!1sen!2snp" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-    
-          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="form-group col-md-6">
-                  <label for="name">Your Name</label>
-                  <input type="text" name="name" class="form-control" id="name" required>
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="email">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" class="form-control" name="subject" id="subject" required>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea class="form-control" name="message" rows="10" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
-          </div>
-    
-        </div>
-    
-      </div>
-    </section><!-- End Contact Section -->
-    
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>www.sandeshpaudel.info.np</span></strong>
-      </div>
-     
+    <div class="filters rv" role="tablist">
+      <button class="on" data-f="all">all</button>
+      <button data-f="wp">wordpress</button>
+      <button data-f="mern">mern / web</button>
+      <button data-f="mobile">mobile</button>
     </div>
-  </footer><!-- End  Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <div class="grid">
+      <article class="card rv" data-c="mern">
+        <div class="thumb"><span class="badge">live</span><img src="assets/img/portfolio/mccatering.jpg" alt="MC Catering Services banner" loading="lazy"><img class="logo-chip" src="assets/img/portfolio/mccatering-favicon.jpg" alt="MC Catering logo" loading="lazy"></div>
+        <div class="body">
+          <h3>MC Catering Services</h3>
+          <p>Website for a Nepalese catering business serving Sydney and Canberra, a venture of the Mul Chowk Kitchen restaurants. Presents catering for weddings, corporate events and celebrations, with online booking and a live chat widget.</p>
+          <div class="tags"><span>JavaScript</span><span>Web App</span><span>Booking</span><span>SEO</span></div>
+          <div class="links"><a href="https://mccatering.com.au/" target="_blank" rel="noopener">visit site ↗</a></div>
+        </div>
+      </article>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+      <article class="card rv" data-c="wp">
+        <div class="thumb"><span class="badge">live</span><img src="assets/img/portfolio/metalwood.jpg" alt="Metal Wood Studios live-edge table" loading="lazy" style="object-position:center 55%"><img class="logo-chip dark" src="assets/img/portfolio/metalwood-logo.png" alt="Metal Wood Studios logo" loading="lazy"></div>
+        <div class="body">
+          <h3>Metal Wood Studios</h3>
+          <p>E-commerce website for a furniture and home décor brand selling handcrafted live-edge tables, desks and sofas. Product catalogue, cart, customer accounts and live chat.</p>
+          <div class="tags"><span>WordPress</span><span>E-commerce</span><span>Responsive</span></div>
+          <div class="links"><a href="https://metalwoodstudios.com/" target="_blank" rel="noopener">visit site ↗</a></div>
+        </div>
+      </article>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+      <article class="card rv" data-c="wp">
+        <div class="thumb"><span class="badge">live</span><img src="assets/img/portfolio/vuenepal.png" alt="Vue Eatery &amp; Cocktail Bar website" loading="lazy"><img class="logo-chip dark" src="assets/img/portfolio/vue-logo.png" alt="Vue logo" loading="lazy"></div>
+        <div class="body">
+          <h3>Vue Nepal</h3>
+          <p>Website for a rooftop eatery and cocktail bar in Kathmandu: menu showcase, table reservations, about page and social integration, tuned for mobile visitors.</p>
+          <div class="tags"><span>WordPress</span><span>Restaurant</span><span>Booking</span></div>
+          <div class="links"><a href="https://vuenepal.com/" target="_blank" rel="noopener">visit site ↗</a></div>
+        </div>
+      </article>
 
+      <article class="card rv" data-c="mobile">
+        <div class="thumb"><img src="assets/img/portfolio/senior shield.png" alt="Senior Shield app" loading="lazy"></div>
+        <div class="body">
+          <h3>Senior Shield</h3>
+          <p>Final-year project: a next-generation healthcare app for the elderly, built with Flutter.</p>
+          <div class="tags"><span>Flutter</span><span>Dart</span><span>Healthcare</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/Senior-Shield" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb art"><div><span class="big" style="color:var(--head)">Medium Clone</span>blog platform</div></div>
+        <div class="body">
+          <h3>Medium Clone Blog App</h3>
+          <p>A full-stack blogging platform in the style of Medium: write, publish and read posts.</p>
+          <div class="tags"><span>MERN</span><span>JavaScript</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/Medium-Clone-Blog-Application" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb art"><div><span class="big" style="color:var(--head)">MERN Auth</span>JWT · protected routes</div></div>
+        <div class="body">
+          <h3>MERN Authentication</h3>
+          <p>Authentication system on the MERN stack: user registration, login and protected routes.</p>
+          <div class="tags"><span>MongoDB</span><span>Express</span><span>React</span><span>Node</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/MERN-Authentication" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb art"><div><span class="big" style="color:var(--head)">Movie Booking</span>full-stack app</div></div>
+        <div class="body">
+          <h3>Movie Booking</h3>
+          <p>JavaScript full-stack movie ticket booking application.</p>
+          <div class="tags"><span>JavaScript</span><span>Node</span><span>React</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/Movie-Booking" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb"><img src="assets/img/portfolio/vitalic.png" alt="Vitalic website" loading="lazy"></div>
+        <div class="body">
+          <h3>Vitalic</h3>
+          <p>Business website built with JavaScript and deployed on its own domain.</p>
+          <div class="tags"><span>JavaScript</span><span>Web</span></div>
+          <div class="links"><a href="https://vitalic.com.np" target="_blank" rel="noopener">visit site ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb"><img src="assets/img/portfolio/cleckfreshmart.png" alt="Cleck Fresh Mart" loading="lazy"></div>
+        <div class="body">
+          <h3>Cleckfresh Mart</h3>
+          <p>Grocery e-commerce web application built in PHP.</p>
+          <div class="tags"><span>PHP</span><span>MySQL</span><span>E-commerce</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/CleckFresh-Mart" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card rv" data-c="mern">
+        <div class="thumb"><img src="assets/img/portfolio/silver.png" alt="Restaurant management system" loading="lazy"></div>
+        <div class="body">
+          <h3>Restaurant Management System</h3>
+          <p>Laravel project for managing restaurant operations.</p>
+          <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span></div>
+          <div class="links"><a href="https://github.com/sandesh123paudel/ResturantManagementSystem_LaravelProject" target="_blank" rel="noopener">source ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="more rv">&gt; 40+ more repositories on <a href="https://github.com/sandesh123paudel?tab=repositories" target="_blank" rel="noopener">github.com/sandesh123paudel ↗</a></p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="num">04.</span><h2>Tech stack</h2></div>
+    <div class="skills">
+      <div class="skill rv"><h3>// backend</h3><div><span>Node.js</span><span>Express</span><span>Mongoose</span><span>REST APIs</span><span>PHP</span><span>Laravel</span></div></div>
+      <div class="skill rv"><h3>// frontend</h3><div><span>React</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div></div>
+      <div class="skill rv"><h3>// mobile</h3><div><span>Flutter</span><span>Dart</span><span>Android</span><span>iOS</span></div></div>
+      <div class="skill rv"><h3>// cms</h3><div><span>WordPress</span><span>Theme customisation</span></div></div>
+      <div class="skill rv"><h3>// databases</h3><div><span>MongoDB</span><span>MySQL</span><span>Oracle</span></div></div>
+      <div class="skill rv"><h3>// devops <small style="color:var(--mute);font-weight:400">(working knowledge)</small></h3><div><span>Docker</span><span>CI/CD</span><span>Linux servers</span><span>Deployment (Netlify, Render)</span></div></div>
+      <div class="skill rv"><h3>// tools &amp; process</h3><div><span>Git &amp; GitHub</span><span>Postman</span><span>Swagger</span><span>Jira</span><span>Agile / Scrum</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="num">05.</span><h2>Experience &amp; education</h2></div>
+    <div class="tl" style="margin-top:34px">
+      <div class="rv">
+        <h3>// experience</h3>
+        <div class="item">
+          <div class="when">Jul 2026 – Present</div>
+          <h4>Team Lead</h4>
+          <div class="where">AIGeeks · Full-time · Remote (Dubai-based venture studio)</div>
+          <ul>
+            <li>Promoted to Team Lead, leading a team that builds web and mobile products for startups</li>
+            <li>Hands-on with Node.js / Express / MongoDB APIs and React front-ends</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="when">Nov 2025 – Jul 2026</div>
+          <h4>Full Stack Developer</h4>
+          <div class="where">AIGeeks · Full-time · Remote</div>
+          <ul>
+            <li>Built web and mobile products for startups, working across the front end and back end</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="when">Present</div>
+          <h4>Freelance Web &amp; Mobile Developer</h4>
+          <div class="where">Self-employed</div>
+          <ul>
+            <li>WordPress sites for businesses (Metal Wood Studios, Vue Nepal)</li>
+            <li>Custom MERN development for small projects</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="when">Aug 2023 – Jan 2024</div>
+          <h4>Mobile App Developer Intern</h4>
+          <div class="where">OCG Software · Lalitpur, Nepal</div>
+          <ul>
+            <li>Built Android &amp; iOS features with Flutter</li>
+            <li>Developed UI and integrated backend services</li>
+            <li>Improved features and performance of the "Mero Discounts" product</li>
+            <li>Worked in a cross-functional team on new feature launches</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rv">
+        <h3>// education</h3>
+        <div class="item">
+          <div class="when">Feb 2021 – Sep 2024</div>
+          <h4>BSc (Hons) Computing</h4>
+          <div class="where">The British College (Leeds Beckett University)</div>
+          <ul><li>Graduated September 2025</li><li>Software development, data structures and algorithms</li></ul>
+        </div>
+        <div class="item">
+          <div class="when">2018 – 2021</div>
+          <h4>10+2 (NEB), Science</h4>
+          <div class="where">Ambition Academy · Kathmandu</div>
+        </div>
+        <div class="item">
+          <div class="when">2018</div>
+          <h4>Secondary Education Certificate (SEE)</h4>
+          <div class="where">Patriot English Medium School · Bardiya</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact rv">
+      <p class="eyebrow">06. contact</p>
+      <h2>Get in touch</h2>
+      <p>I'm open to freelance projects and new opportunities. You can reach me by email, LinkedIn or GitHub.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:sandeshpaudel0618@gmail.com">Email me →</a>
+        <a class="btn" href="https://www.linkedin.com/in/sandeshpaudel/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/sandesh123paudel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- chat / terminal widget -->
+<div id="chat">
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ask Sandesh" aria-hidden="true">
+    <div class="con">
+      <div class="term-bar"><i></i><i></i><i></i><span>ask-sandesh</span><button type="button" class="chat-x" id="chatX" aria-label="Close">&#10005;</button></div>
+      <div class="con-out" id="out" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="con-in" id="form" autocomplete="off"><span>$</span><input id="cmd" type="text" aria-label="Ask a question or type a command" placeholder="ask me anything..." spellcheck="false" autocapitalize="off"></form>
+    </div>
+  </div>
+  <button type="button" class="chat-btn" id="chatBtn" aria-label="Open chat terminal" aria-expanded="false"><span class="cb-ico">&gt;_</span><span class="cb-txt">Ask me</span></button>
+</div>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Sandesh Paudel</div>
+</footer>
+
+<script>
+(function(){
+  // typing effect
+  var words=["REST APIs with Node.js","MERN stack apps","Flutter mobile apps","WordPress websites"];
+  var el=document.getElementById('typed'),w=0,i=0,del=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=words[0];}
+  else(function tick(){
+    var t=words[w];
+    el.textContent=t.slice(0,i);
+    if(!del&&i===t.length){del=true;return setTimeout(tick,1600)}
+    if(del&&i===0){del=false;w=(w+1)%words.length}
+    i+=del?-1:1;
+    setTimeout(tick,del?35:70);
+  })();
+
+  // mobile menu + header behaviour
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu'),prog=document.getElementById('prog');
+  function menuSet(o){
+    menu.classList.toggle('open',o);burger.classList.toggle('open',o);
+    burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');
+    document.body.style.overflow=o?'hidden':'';
+    if(o)nav.classList.remove('hide');
+  }
+  burger.addEventListener('click',function(){menuSet(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))menuSet(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')menuSet(false)});
+  addEventListener('resize',function(){if(innerWidth>760)menuSet(false)});
+  var lastY=0,ticking=false,links=[].slice.call(menu.querySelectorAll('a[href^="#"]')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(max>0?y/max:0)+')';
+    if(!menu.classList.contains('open')){
+      if(y>lastY+6&&y>140)nav.classList.add('hide');else if(y<lastY-6||y<140)nav.classList.remove('hide');
+    }
+    lastY=y;
+    var cur=-1;secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<innerHeight*.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    ticking=false;
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  // ===== light / dark theme =====
+  var tb=document.getElementById('themeBtn'),root=document.documentElement;
+  function setMode(m){
+    if(m==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    root.style.removeProperty('--accent');root.style.removeProperty('--accent2');
+    tb.textContent=m==='light'?'☀':'☾';var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=m==='light'?'#f5f7fb':'#0a0e14';
+    try{localStorage.setItem('theme',m)}catch(e){}
+  }
+  tb.textContent=root.getAttribute('data-theme')==='light'?'☀':'☾';
+  tb.addEventListener('click',function(){setMode(root.getAttribute('data-theme')==='light'?'dark':'light')});
+
+  // project filter
+  var cards=document.querySelectorAll('.card');
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      cards.forEach(function(c){c.style.display=(b.dataset.f==='all'||c.dataset.c===b.dataset.f)?'':'none'});
+    });
+  });
+
+  // reveal on scroll
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    rv.forEach(function(n){io.observe(n)});
+  }else{rv.forEach(function(n){n.classList.add('in')})}
+
+
+  // ===== draggable cube =====
+  (function(){
+    var sc=document.getElementById('scene'),cu=document.getElementById('cube');
+    if(!sc||!cu)return;
+    var rx=-22,ry=30,vx=0,vy=0,drag=false,lx=0,ly=0;
+    function paint(){cu.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+    sc.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;vx=vy=0;sc.classList.add('drag');sc.setPointerCapture(e.pointerId)});
+    sc.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+      vy=dx*.5;vx=-dy*.5;ry+=vy;rx+=vx;paint();
+    });
+    function up(){drag=false;sc.classList.remove('drag')}
+    sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+    (function loop(){
+      if(!drag){
+        ry+=vy;rx+=vx;vy*=.95;vx*=.95;
+        if(Math.abs(vy)<.05&&!reduce)ry+=.25;   // slow idle spin
+        rx+=(-22-rx)*.01*(Math.abs(vx)<.05?1:0); // ease back to a nice tilt
+      }
+      paint();requestAnimationFrame(loop);
+    })();
+  })();
+
+  // 3D tilt (mouse) for terminal + cards
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    function tilt(el,max){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(900px) rotateY('+(x*max)+'deg) rotateX('+(-y*max)+'deg) scale3d(1.02,1.02,1.02)';
+        el.style.setProperty('--gx',(x+.5)*100+'%');el.style.setProperty('--gy',(y+.5)*100+'%');
+      });
+      el.addEventListener('mouseleave',function(){el.style.transform=''});
+    }
+    document.querySelectorAll('.tilt').forEach(function(t){tilt(t,+t.dataset.tilt||10)});
+    cards.forEach(function(c){var g=document.createElement('div');g.className='glare';c.appendChild(g);c.style.transition='transform .15s ease-out,border-color .25s,box-shadow .25s';tilt(c,8)});
+  }
+
+
+  // ===== splash =====
+  var splash=document.getElementById('splash'),enterBtn=document.getElementById('enter'),boot=document.getElementById('boot');
+  function openSite(){
+    if(splash.classList.contains('out'))return;
+    splash.classList.add('out');document.body.classList.remove('lock');
+    try{sessionStorage.setItem('entered','1')}catch(e){}
+    setTimeout(function(){splash.style.display='none'},750);
+  }
+  if(sessionStorage.getItem('entered')){splash.style.display='none';document.body.classList.remove('lock')}
+  else{
+    var lines=['> booting portfolio v2.0','> loading node_modules ........ <span class="ok">ok</span>','> compiling flutter widgets .. <span class="ok">ok</span>','> connecting to mongodb ....... <span class="ok">ok</span>','> ready.'];
+    lines.forEach(function(l,n){setTimeout(function(){var d=document.createElement('div');d.innerHTML=l;boot.appendChild(d);if(n===lines.length-1){enterBtn.classList.add('ready');enterBtn.focus()}},reduce?0:n*380)});
+    enterBtn.addEventListener('click',openSite);
+    document.getElementById('skip').addEventListener('click',openSite);
+    document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!splash.classList.contains('out'))openSite()});
+  }
+
+  // ===== particle field (reacts to cursor) =====
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),pts=[],mx=-999,my=-999,W,H;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(90,Math.floor(W*H/18000));pts=[];for(var k=0;k<n;k++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  addEventListener('resize',size);addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});size();
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    var col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#4ade80';
+    for(var a=0;a<pts.length;a++){
+      var p=pts[a],dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){p.x+=dx/d*1.6;p.y+=dy/d*1.6}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      cx.fillStyle=col;cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.283);cx.fill();
+      for(var b=a+1;b<pts.length;b++){
+        var q=pts[b],ex=p.x-q.x,ey=p.y-q.y,dd=ex*ex+ey*ey;
+        if(dd<14400){cx.globalAlpha=(1-dd/14400)*.22;cx.strokeStyle=col;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  if(!reduce)frame();
+
+  // ===== interactive terminal =====
+  var out=document.getElementById('out'),cmdIn=document.getElementById('cmd'),hist=[],hi=0;
+  var themes={green:['#4ade80','#38bdf8'],purple:['#c084fc','#f0abfc'],amber:['#fbbf24','#fb923c'],blue:['#38bdf8','#818cf8'],rose:['#fb7185','#f472b6']};
+  function print(t,cls,html){var d=document.createElement('div');d.className='ln '+(cls||'');if(html)d.innerHTML=t;else d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight}
+  function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+  var C={
+    help:function(){print('Commands:\n  about      who I am\n  now        what I am working on\n  work       where I work\n  projects   things I have built\n  skills     my tech stack\n  contact    reach me\n  cv         download my CV\n  github     open my GitHub\n  goto <x>   jump: about|projects|skills|experience|contact\n  theme <c>  light|dark|green|purple|amber|blue|rose\n  clear      clear screen\n  ...plus a few unlisted ones')},
+    about:function(){print('Sandesh Paudel, web & mobile developer based in Kathmandu, Nepal. BSc (Hons) Computing graduate (Sep 2025), Leeds Beckett via The British College.');go('about')},
+    now:function(){print('> Team Lead at AIGeeks (remote, Dubai-based venture studio)\n> Building REST APIs: Node.js, Express, Mongoose\n> Just finished learning the MERN stack');go('now')},
+    work:function(){print('AIGeeks, a Dubai-based venture studio (remote). Joined Nov 2025 as Full Stack Developer, promoted to Team Lead in Jul 2026. Before that: Flutter intern at OCG Software (2023-24).');go('experience')},
+    projects:function(){print('1. MC Catering Services (Sydney & Canberra)\n2. Metal Wood Studios (WordPress e-commerce)\n3. Vue Nepal (WordPress, rooftop bar)\n4. Senior Shield (Flutter)\n5. MERN Auth, Medium Clone, Movie Booking\n...scrolling you to the full list.');go('projects')},
+    skills:function(){print('backend : Node, Express, Mongoose, PHP, Laravel\nfrontend: React, JavaScript, HTML, CSS\nmobile  : Flutter, Dart\ncms     : WordPress\ndb      : MongoDB, MySQL, Oracle\ndevops  : Docker, CI/CD, Linux servers (basics)');go('skills')},
+    contact:function(){print('<a href="mailto:sandeshpaudel0618@gmail.com">sandeshpaudel0618@gmail.com</a>  ·  <a href="https://www.linkedin.com/in/sandeshpaudel/" target="_blank" rel="noopener">linkedin</a>  ·  <a href="https://github.com/sandesh123paudel" target="_blank" rel="noopener">github</a>','',1);go('contact')},
+    cv:function(){print('Opening CV...');window.open('SandeshPaudel_CV.pdf','_blank','noopener')},
+    github:function(){print('Opening GitHub...');window.open('https://github.com/sandesh123paudel','_blank','noopener')},
+    goto:function(a){var m={about:'about',projects:'projects',skills:'skills',experience:'experience',contact:'contact',now:'now'};if(m[a]){print('-> '+a);go(m[a])}else print('usage: goto about|projects|skills|experience|contact','dim')},
+    theme:function(a){if(a==='light'||a==='dark'){setMode(a);print('mode set to '+a);return}if(themes[a]){setMode('dark');var r=document.documentElement.style;r.setProperty('--accent',themes[a][0]);r.setProperty('--accent2',themes[a][1]);print('theme set to '+a)}else print('usage: theme light|dark|green|purple|amber|blue|rose','dim')},
+    clear:function(){out.innerHTML=''},
+    whoami:function(){print('a visitor. welcome.')},
+    sudo:function(){print('nice try. permission denied.')},
+    ls:function(){print('about/  projects/  skills/  experience/  contact/  SandeshPaudel_CV.pdf')},
+    coffee:function(){print('brewing... done.')},
+    matrix:function(){setMode('dark');var r=document.documentElement.style;r.setProperty('--accent','#00ff41');r.setProperty('--accent2','#00cc33');print('theme changed.')},
+    hire:function(){print('Opening email...');location.href='mailto:sandeshpaudel0618@gmail.com?subject=Let%27s%20work%20together'}
+  };
+  function run(raw){
+    var t=raw.trim();if(!t)return;
+    print('> '+t,'cmd');hist.push(t);hi=hist.length;
+    var parts=t.toLowerCase().split(/\s+/),f=C[parts[0]];
+    if(f){f(parts[1]);if(innerWidth<=760&&/^(about|now|work|projects|skills|contact|goto)$/.test(parts[0]))setTimeout(function(){setChat(false)},600)}
+    else ask(t);
+  }
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();run(cmdIn.value);cmdIn.value=''});
+  cmdIn.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'&&hi>0){hi--;cmdIn.value=hist[hi];e.preventDefault()}
+    else if(e.key==='ArrowDown'){hi=Math.min(hi+1,hist.length);cmdIn.value=hist[hi]||'';e.preventDefault()}
+    else if(e.key==='Tab'){e.preventDefault();var v=cmdIn.value.toLowerCase(),m=Object.keys(C).filter(function(k){return v&&k.indexOf(v)===0});if(m.length===1)cmdIn.value=m[0]}
+  });
+  // ----- plain-language answers (fixed knowledge base, not a live AI) -----
+  var KB=[
+    [/^(hi|hello|hey|yo|namaste)\b/,'Hi! Ask about Sandesh\'s work, projects, skills or how to contact him.'],
+    [/thank|thanks|cool|nice|great/,'Glad it helped. Anything else?'],
+    [/(are|r) you (an? )?(ai|bot|human|real|chatgpt|claude)|who are you|what are you/,'I am a scripted assistant on Sandesh\'s site. My answers come from a fixed list about him, not a live AI. For anything else, email him.'],
+    [/team ?lead|promot|leader|leading|manage/,'Sandesh joined AIGeeks as a Full Stack Developer in Nov 2025 and was promoted to Team Lead in Jul 2026.'],
+    [/aigeeks|work(ing)? (at|for|now)|current(ly)?|job|company|employer|role|position|where do you work/,'He is Team Lead at AIGeeks (full-time, remote), a Dubai-based venture studio. He joined in Nov 2025 as a Full Stack Developer.'],
+    [/experience|career|history|intern|ocg/,'Team Lead at AIGeeks (Jul 2026 - now), Full Stack Developer there (Nov 2025 - Jul 2026), freelance web developer, and Flutter intern at OCG Software (Aug 2023 - Jan 2024).'],
+    [/where|location|live|based|city|country|nepal|kathmandu|from/,'Sandesh is based in Kathmandu, Nepal and works remotely.'],
+    [/mc ?catering|catering/,'MC Catering Services is a live website for a Nepalese catering business in Sydney and Canberra: mccatering.com.au'],
+    [/metal ?wood|furniture/,'Metal Wood Studios is a live WordPress e-commerce site for a live-edge furniture brand: metalwoodstudios.com'],
+    [/vue|rooftop|cocktail|bar\b/,'Vue Nepal is a WordPress site for a rooftop eatery and cocktail bar in Kathmandu, with menu and table reservations: vuenepal.com'],
+    [/wordpress|wp\b|cms|website|web ?site/,'He builds WordPress websites for businesses, for example Metal Wood Studios and Vue Nepal, plus custom sites like MC Catering.'],
+    [/project|built|build|portfolio|made|work samples/,'Highlights: MC Catering Services, Metal Wood Studios, Vue Nepal, Senior Shield (Flutter), a MERN blog, MERN auth, Movie Booking and more. Type "projects" to jump to them.'],
+    [/senior ?shield|flutter app|healthcare/,'Senior Shield is his final-year project: a Flutter healthcare app for the elderly.'],
+    [/mern|react|node|express|mongo|javascript|\bjs\b|api/,'His main stack is MERN: React, Node.js, Express and MongoDB with Mongoose. He builds REST APIs and full-stack apps with it.'],
+    [/flutter|dart|mobile|android|ios|app dev/,'He builds mobile apps with Flutter and Dart, and worked on a Flutter e-commerce product during his internship at OCG Software.'],
+    [/php|laravel|mysql|sql|database/,'He has used Laravel (PHP) with MySQL, and also works with MongoDB, Oracle and Firebase.'],
+    [/docker|ci ?\/? ?cd|devops|linux|server|deploy/,'He has working knowledge of Docker, CI/CD and Linux servers, and has deployed projects on Netlify and Render.'],
+    [/skill|stack|tech|language|tool|know|good at|expert/,'Backend: Node, Express, Mongoose, Laravel. Frontend: React, JavaScript, HTML, CSS. Mobile: Flutter. CMS: WordPress. Databases: MongoDB, MySQL. Basics of Docker, CI/CD and Linux. Type "skills" for the list.'],
+    [/educat|study|studied|degree|college|universit|school|graduat|bsc|gpa/,'BSc (Hons) Computing from The British College (Leeds Beckett University), Kathmandu. Graduated Sep 2025.'],
+    [/freelance|available|availab|hire|hiring|open to|opportunit|collaborat|work with|project for/,'Yes, Sandesh is open to freelance projects and new opportunities. Email him at sandeshpaudel0618@gmail.com'],
+    [/email|mail|contact|reach|message|talk|get in touch|linkedin/,'Email: sandeshpaudel0618@gmail.com  |  LinkedIn: linkedin.com/in/sandeshpaudel  |  GitHub: github.com/sandesh123paudel'],
+    [/github|repo|code|source/,'His code is on github.com/sandesh123paudel, with 40+ repositories.'],
+    [/cv|resume|resum/,'Type "cv" to open his CV, or use the Download CV button on the page.'],
+    [/name|sandesh|paudel/,'Sandesh Paudel, a full-stack and mobile developer from Nepal.'],
+    [/age|old|birthday|born/,'He is a recent Computing graduate. Ask about his work, projects or skills instead.']
+  ];
+  function ask(t){
+    var q=t.toLowerCase().replace(/[?!.,]/g,' ').replace(/\s+/g,' ').trim();
+    for(var k=0;k<KB.length;k++){if(KB[k][0].test(q)){print(KB[k][1]);return}}
+    print('I do not have an answer for that. Try "help", ask about work, projects, skills or contact, or email sandeshpaudel0618@gmail.com','dim');
+  }
+  // ----- widget open / close -----
+  var chatBtn=document.getElementById('chatBtn'),chatPanel=document.getElementById('chatPanel');
+  function setChat(o){
+    chatPanel.classList.toggle('open',o);chatBtn.classList.toggle('open',o);
+    chatBtn.setAttribute('aria-expanded',o);chatPanel.setAttribute('aria-hidden',!o);
+    chatBtn.setAttribute('aria-label',o?'Close chat terminal':'Open chat terminal');
+    if(o)setTimeout(function(){cmdIn.focus({preventScroll:true})},260);
+  }
+  chatBtn.addEventListener('click',function(){setChat(!chatPanel.classList.contains('open'))});
+  document.getElementById('chatX').addEventListener('click',function(){setChat(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setChat(false)});
+  var chips=document.getElementById('chips');
+  ['help','about','now','projects','skills','theme light','theme purple','coffee','hire'].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){run(c)});chips.appendChild(b)});
+  print('Hi! Ask me anything about Sandesh (work, projects, skills, contact) or type "help".','dim');
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
-
 </html>
