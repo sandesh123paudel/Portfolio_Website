@@ -339,6 +339,27 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
 .f4{transform:rotateY(-90deg) translateZ(65px)}.f5{transform:rotateX(90deg) translateZ(65px)}.f6{transform:rotateX(-90deg) translateZ(65px)}
 .drag-hint{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;margin-top:-8px;align-self:center}
 @media(max-width:760px){.scene{width:110px;height:110px}.f1{transform:translateZ(55px)}.f2{transform:rotateY(90deg) translateZ(55px)}.f3{transform:rotateY(180deg) translateZ(55px)}.f4{transform:rotateY(-90deg) translateZ(55px)}.f5{transform:rotateX(90deg) translateZ(55px)}.f6{transform:rotateX(-90deg) translateZ(55px)}}
+/* chat widget */
+#chat{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.chat-btn{display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:99px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font-family:var(--mono);font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:.2s;animation:pulse 2.4s infinite;-webkit-tap-highlight-color:transparent}
+.chat-btn:hover{background:var(--accent);color:#04120a}
+.chat-btn .cb-ico{font-size:16px}
+.chat-btn.open{animation:none;padding:0 16px}
+.chat-btn.open .cb-txt{display:none}
+.chat-btn.open .cb-ico{font-size:0}
+.chat-btn.open .cb-ico:after{content:"\2715";font-size:16px}
+.chat-panel{width:min(390px,calc(100vw - 36px));opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .25s,transform .25s,visibility .25s}
+.chat-panel.open{opacity:1;visibility:visible;transform:none}
+.chat-panel .con{display:flex;flex-direction:column;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.chat-panel .con-out{height:min(340px,calc(100dvh - 330px));min-height:170px}
+.chat-panel .chips{margin:0;padding:8px 12px;border-top:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#0b1017}
+.chat-panel .chips::-webkit-scrollbar{display:none}
+.chat-panel .chips button{white-space:nowrap;flex:none;font-size:12px;padding:5px 11px}
+.chat-x{margin-left:auto;background:none;border:none;color:var(--mute);cursor:pointer;font-size:14px;padding:4px 6px}
+.chat-x:hover{color:var(--accent)}
+.chat-panel .con-in input{font-size:16px}
+@media(max-width:480px){.chat-btn{height:48px;padding:0 16px 0 14px}.chat-panel{width:calc(100vw - 36px)}}
+@media(prefers-reduced-motion:reduce){.chat-btn{animation:none}.chat-panel{transition:none}}
 </style>
 </head>
 <body class="lock">
@@ -361,7 +382,6 @@ h1,h2,h3,p,li{overflow-wrap:anywhere}
     <ul id="menu">
       <li><a href="#about">about</a></li>
       <li><a href="#now">now</a></li>
-      <li><a href="#console">terminal</a></li>
       <li><a href="#projects">projects</a></li>
       <li><a href="#skills">skills</a></li>
       <li><a href="#experience">experience</a></li>
@@ -463,20 +483,6 @@ sandesh.<span class="f">contact</span>();</pre>
         </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CONSOLE -->
-<section id="console" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-title rv"><span class="num">&gt;_</span><h2>Explore my terminal</h2></div>
-    <p class="sec-sub rv">Type a command below, or type <span class="mono" style="color:var(--accent)">help</span>. A few commands are not listed.</p>
-    <div class="con rv">
-      <div class="term-bar"><i></i><i></i><i></i><span>sandesh@portfolio: ~</span></div>
-      <div class="con-out" id="out" role="log" aria-live="polite"></div>
-      <form class="con-in" id="form" autocomplete="off"><span>$</span><input id="cmd" type="text" aria-label="Terminal command" placeholder="type a command..." spellcheck="false" autocapitalize="off"></form>
-    </div>
-    <div class="chips" id="chips"></div>
   </div>
 </section>
 
@@ -701,6 +707,19 @@ sandesh.<span class="f">contact</span>();</pre>
 </section>
 </main>
 
+<!-- chat / terminal widget -->
+<div id="chat">
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ask Sandesh" aria-hidden="true">
+    <div class="con">
+      <div class="term-bar"><i></i><i></i><i></i><span>ask-sandesh</span><button type="button" class="chat-x" id="chatX" aria-label="Close">&#10005;</button></div>
+      <div class="con-out" id="out" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="con-in" id="form" autocomplete="off"><span>$</span><input id="cmd" type="text" aria-label="Ask a question or type a command" placeholder="ask me anything..." spellcheck="false" autocapitalize="off"></form>
+    </div>
+  </div>
+  <button type="button" class="chat-btn" id="chatBtn" aria-label="Open chat terminal" aria-expanded="false"><span class="cb-ico">&gt;_</span><span class="cb-txt">Ask me</span></button>
+</div>
+
 <footer>
   <div class="wrap">© <span id="yr"></span> Sandesh Paudel</div>
 </footer>
@@ -882,9 +901,10 @@ sandesh.<span class="f">contact</span>();</pre>
   };
   function run(raw){
     var t=raw.trim();if(!t)return;
-    print('$ '+t,'cmd');hist.push(t);hi=hist.length;
+    print('> '+t,'cmd');hist.push(t);hi=hist.length;
     var parts=t.toLowerCase().split(/\s+/),f=C[parts[0]];
-    if(f)f(parts[1]);else print('command not found: '+parts[0]+'. type "help"','dim');
+    if(f){f(parts[1]);if(innerWidth<=760&&/^(about|now|work|projects|skills|contact|goto)$/.test(parts[0]))setTimeout(function(){setChat(false)},600)}
+    else ask(t);
   }
   document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();run(cmdIn.value);cmdIn.value=''});
   cmdIn.addEventListener('keydown',function(e){
@@ -892,9 +912,53 @@ sandesh.<span class="f">contact</span>();</pre>
     else if(e.key==='ArrowDown'){hi=Math.min(hi+1,hist.length);cmdIn.value=hist[hi]||'';e.preventDefault()}
     else if(e.key==='Tab'){e.preventDefault();var v=cmdIn.value.toLowerCase(),m=Object.keys(C).filter(function(k){return v&&k.indexOf(v)===0});if(m.length===1)cmdIn.value=m[0]}
   });
+  // ----- plain-language answers (fixed knowledge base, not a live AI) -----
+  var KB=[
+    [/^(hi|hello|hey|yo|namaste)\b/,'Hi! Ask about Sandesh\'s work, projects, skills or how to contact him.'],
+    [/thank|thanks|cool|nice|great/,'Glad it helped. Anything else?'],
+    [/(are|r) you (an? )?(ai|bot|human|real|chatgpt|claude)|who are you|what are you/,'I am a scripted assistant on Sandesh\'s site. My answers come from a fixed list about him, not a live AI. For anything else, email him.'],
+    [/team ?lead|promot|leader|leading|manage/,'Sandesh joined AIGeeks as a Full Stack Developer in Nov 2025 and was promoted to Team Lead in Jul 2026.'],
+    [/aigeeks|work(ing)? (at|for|now)|current(ly)?|job|company|employer|role|position|where do you work/,'He is Team Lead at AIGeeks (full-time, remote), a Dubai-based venture studio. He joined in Nov 2025 as a Full Stack Developer.'],
+    [/experience|career|history|intern|ocg/,'Team Lead at AIGeeks (Jul 2026 - now), Full Stack Developer there (Nov 2025 - Jul 2026), freelance web developer, and Flutter intern at OCG Software (Aug 2023 - Jan 2024).'],
+    [/where|location|live|based|city|country|nepal|kathmandu|from/,'Sandesh is based in Kathmandu, Nepal and works remotely.'],
+    [/mc ?catering|catering/,'MC Catering Services is a live website for a Nepalese catering business in Sydney and Canberra: mccatering.com.au'],
+    [/metal ?wood|furniture/,'Metal Wood Studios is a live WordPress e-commerce site for a live-edge furniture brand: metalwoodstudios.com'],
+    [/vue|rooftop|cocktail|bar\b/,'Vue Nepal is a WordPress site for a rooftop eatery and cocktail bar in Kathmandu, with menu and table reservations: vuenepal.com'],
+    [/wordpress|wp\b|cms|website|web ?site/,'He builds WordPress websites for businesses, for example Metal Wood Studios and Vue Nepal, plus custom sites like MC Catering.'],
+    [/project|built|build|portfolio|made|work samples/,'Highlights: MC Catering Services, Metal Wood Studios, Vue Nepal, Senior Shield (Flutter), a MERN blog, MERN auth, Movie Booking and more. Type "projects" to jump to them.'],
+    [/senior ?shield|flutter app|healthcare/,'Senior Shield is his final-year project: a Flutter healthcare app for the elderly.'],
+    [/mern|react|node|express|mongo|javascript|\bjs\b|api/,'His main stack is MERN: React, Node.js, Express and MongoDB with Mongoose. He builds REST APIs and full-stack apps with it.'],
+    [/flutter|dart|mobile|android|ios|app dev/,'He builds mobile apps with Flutter and Dart, and worked on a Flutter e-commerce product during his internship at OCG Software.'],
+    [/php|laravel|mysql|sql|database/,'He has used Laravel (PHP) with MySQL, and also works with MongoDB, Oracle and Firebase.'],
+    [/docker|ci ?\/? ?cd|devops|linux|server|deploy/,'He has working knowledge of Docker, CI/CD and Linux servers, and has deployed projects on Netlify and Render.'],
+    [/skill|stack|tech|language|tool|know|good at|expert/,'Backend: Node, Express, Mongoose, Laravel. Frontend: React, JavaScript, HTML, CSS. Mobile: Flutter. CMS: WordPress. Databases: MongoDB, MySQL. Basics of Docker, CI/CD and Linux. Type "skills" for the list.'],
+    [/educat|study|studied|degree|college|universit|school|graduat|bsc|gpa/,'BSc (Hons) Computing from The British College (Leeds Beckett University), Kathmandu. Graduated Sep 2025.'],
+    [/freelance|available|availab|hire|hiring|open to|opportunit|collaborat|work with|project for/,'Yes, Sandesh is open to freelance projects and new opportunities. Email him at sandeshpaudel0618@gmail.com'],
+    [/email|mail|contact|reach|message|talk|get in touch|linkedin/,'Email: sandeshpaudel0618@gmail.com  |  LinkedIn: linkedin.com/in/sandeshpaudel  |  GitHub: github.com/sandesh123paudel'],
+    [/github|repo|code|source/,'His code is on github.com/sandesh123paudel, with 40+ repositories.'],
+    [/cv|resume|resum/,'Type "cv" to open his CV, or use the Download CV button on the page.'],
+    [/name|sandesh|paudel/,'Sandesh Paudel, a full-stack and mobile developer from Nepal.'],
+    [/age|old|birthday|born/,'He is a recent Computing graduate. Ask about his work, projects or skills instead.']
+  ];
+  function ask(t){
+    var q=t.toLowerCase().replace(/[?!.,]/g,' ').replace(/\s+/g,' ').trim();
+    for(var k=0;k<KB.length;k++){if(KB[k][0].test(q)){print(KB[k][1]);return}}
+    print('I do not have an answer for that. Try "help", ask about work, projects, skills or contact, or email sandeshpaudel0618@gmail.com','dim');
+  }
+  // ----- widget open / close -----
+  var chatBtn=document.getElementById('chatBtn'),chatPanel=document.getElementById('chatPanel');
+  function setChat(o){
+    chatPanel.classList.toggle('open',o);chatBtn.classList.toggle('open',o);
+    chatBtn.setAttribute('aria-expanded',o);chatPanel.setAttribute('aria-hidden',!o);
+    chatBtn.setAttribute('aria-label',o?'Close chat terminal':'Open chat terminal');
+    if(o)setTimeout(function(){cmdIn.focus({preventScroll:true})},260);
+  }
+  chatBtn.addEventListener('click',function(){setChat(!chatPanel.classList.contains('open'))});
+  document.getElementById('chatX').addEventListener('click',function(){setChat(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setChat(false)});
   var chips=document.getElementById('chips');
   ['help','about','now','projects','skills','theme light','theme purple','coffee','hire'].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){run(c)});chips.appendChild(b)});
-  print('Welcome! Type "help" or tap a command below.','dim');
+  print('Hi! Ask me anything about Sandesh (work, projects, skills, contact) or type "help".','dim');
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
